@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Resident Dashboard | Barangay Bagacay</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/brgy_logo/Bagacay%20logo.jpg') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -162,8 +163,6 @@
             </div>
 
         </div>
-
-        <!-- Recent Requests -->
         <div class="card border-0 shadow-sm">
 
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">

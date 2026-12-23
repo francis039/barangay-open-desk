@@ -29,8 +29,6 @@
 
         </div>
 
-        {{-- Announcement Cards --}}
-
         <div class="row g-4">
 
             @forelse ($announcements as $announcement)
@@ -38,8 +36,6 @@
                 <div class="col-12 col-md-6 col-lg-4">
 
                     <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
-
-                        {{-- Announcement Image --}}
 
                         @if ($announcement->image)
                             <img
@@ -56,8 +52,6 @@
 
                         <div class="card-body p-4">
 
-                            {{-- Category and Date --}}
-
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
 
                                 <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
@@ -71,13 +65,9 @@
 
                             </div>
 
-                            {{-- Title --}}
-
                             <h5 class="fw-bold text-dark mb-3">
                                 {{ $announcement->title }}
                             </h5>
-
-                            {{-- Description --}}
 
                             <p class="text-secondary mb-0">
                                 {{ \Illuminate\Support\Str::limit($announcement->description, 150) }}
@@ -116,25 +106,3 @@
     </div>
 
 </section>
-
-<!-- [
-                    'title' => 'Community Clean-Up Drive',
-                    'category' => 'Community Activity',
-                    'date' => 'December 15, 2026',
-                    'description' => 'All residents are encouraged to participate in our community clean-up drive to help maintain a clean and healthy environment.',
-                    'image' => 'images/announcements/clenUp.jpg',
-                ],
-                [
-                    'title' => 'Barangay Assembly Meeting',
-                    'category' => 'Public Notice',
-                    'date' => 'December 18, 2026',
-                    'description' => 'Residents are invited to attend the upcoming barangay assembly to discuss community programs and important concerns.',
-                    'image' => 'images/announcements/Assem.jpg',
-                ],
-                [
-                    'title' => 'Community Health Program',
-                    'category' => 'Health Program',
-                    'date' => 'December 20, 2026',
-                    'description' => 'Our barangay invites residents to participate in the scheduled community health program.',
-                    'image' => 'images/announcements/health.jpg',
-                ], -->

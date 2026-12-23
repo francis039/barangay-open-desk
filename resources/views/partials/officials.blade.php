@@ -1,7 +1,5 @@
 <section class="bg-light py-5" id="officials">
     <div class="container">
-
-        {{-- Section Heading --}}
         <div class="text-center mb-5">
             <h2 class="display-5 fw-bold text-dark mb-3">
                 Meet Our <span class="text-primary">Barangay Officials</span>
@@ -16,8 +14,6 @@
                 <div class="bg-primary rounded-pill" style="width: 70px; height: 4px;"></div>
             </div>
         </div>
-
-        {{-- Officials Cards --}}
         <div class="row g-4 justify-content-center">
 
             @php
