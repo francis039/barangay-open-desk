@@ -39,7 +39,7 @@
 
                         @if ($announcement->image)
                             <img
-                                src="{{ asset('storage/' . $announcement->image) }}"
+                                src="{{ route('uploads.show', ['collection' => 'announcements', 'filename' => basename($announcement->image)]) }}"
                                 class="card-img-top object-fit-cover"
                                 alt="{{ $announcement->title }}"
                                 height="220">

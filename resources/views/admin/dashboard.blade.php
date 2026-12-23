@@ -69,6 +69,13 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a href="{{ route('admin.officials.index') }}"
+                            class="nav-link text-white">
+                            <i class="bi bi-people me-2"></i>
+                            Manage Officials
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="{{ route('admin.document-requests.index') }}"
                             class="nav-link text-white">
                             <i class="bi bi-file-earmark-text me-2"></i>

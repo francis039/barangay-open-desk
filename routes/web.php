@@ -3,11 +3,14 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminDocumentRequestController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\OfficialController;
+use App\Http\Controllers\PublicUploadController;
 use App\Http\Controllers\ResidentAuthController;
 use App\Http\Controllers\ResidentController;
 use App\Http\Controllers\ResidentDashboardController;
 use App\Http\Controllers\ResidentDocumentRequestController;
 use App\Models\Announcement;
+use App\Models\Official;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -18,9 +21,15 @@ Route::get('/', function () {
         ->latest()
         ->take(3)
         ->get();
+    $officials = Official::query()->orderBy('id')->get();
 
-    return view('home', compact('announcements'));
+    return view('home', compact('announcements', 'officials'));
 })->name('home');
+
+Route::get('/uploads/{collection}/{filename}', [PublicUploadController::class, 'show'])
+    ->where('filename', '[A-Za-z0-9][A-Za-z0-9._-]*')
+    ->name('uploads.show');
+
 Route::get('/resident/register', [ResidentController::class, 'create'])
     ->name('residents.register');
 
@@ -49,6 +58,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::post('/announcements', [AnnouncementController::class, 'store'])
             ->name('announcements.store');
+
+        Route::resource('officials', OfficialController::class)
+            ->except(['show']);
+
         Route::get('/document-requests', [AdminDocumentRequestController::class, 'index'])
             ->name('document-requests.index');
         Route::patch('/document-requests/{documentRequest}/status', [AdminDocumentRequestController::class, 'updateStatus'])

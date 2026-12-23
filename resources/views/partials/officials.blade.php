@@ -15,58 +15,42 @@
             </div>
         </div>
         <div class="row g-4 justify-content-center">
-
-            @php
-                $officials = [
-                    [
-                        'name' => 'Official Name',
-                        'position' => 'Punong Barangay',
-                        'image' => 'images/officials/pro1.jpg',
-                    ],
-                    [
-                        'name' => 'Official Name',
-                        'position' => 'Barangay Kagawad',
-                        'image' => 'images/officials/pro2.jpg',
-                    ],
-                    [
-                        'name' => 'Official Name',
-                        'position' => 'Barangay Kagawad',
-                        'image' => 'images/officials/pro3.jpg',
-                    ],
-                    [
-                        'name' => 'Official Name',
-                        'position' => 'Barangay Kagawad',
-                        'image' => 'images/officials/pro4.jpg',
-                    ],
-                ];
-            @endphp
-
-            @foreach ($officials as $official)
+            @forelse ($officials as $official)
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="card border-0 shadow-sm rounded-4 h-100 text-center">
-                        <div class="card-body p-4">
+                        <div class="card-body d-flex flex-column align-items-center p-4">
+                            @if ($official->image)
+                                <img
+                                    src="{{ $official->imageUrl() }}"
+                                    alt="{{ $official->name }}"
+                                    class="rounded-circle border mb-3 object-fit-cover"
+                                    width="140"
+                                    height="140"
+                                    style="width: 140px; height: 140px;"
+                                >
+                            @else
+                                <div class="rounded-circle bg-white border d-inline-flex align-items-center justify-content-center mb-3"
+                                    style="width: 140px; height: 140px;">
+                                    <i class="bi bi-person fs-1 text-secondary" aria-hidden="true"></i>
+                                </div>
+                            @endif
 
-                            <img
-                                src="{{ asset($official['image']) }}"
-                                alt="{{ $official['name'] }}"
-                                class="rounded-circle img-thumbnail mb-3 object-fit-cover"
-                                width="140"
-                                height="140"
-                            >
-
-                            <h5 class="fw-bold text-dark mb-2">
-                                {{ $official['name'] }}
+                            <h5 class="fw-bold text-dark mb-2 d-flex align-items-center justify-content-center"
+                                style="min-height: 3rem;">
+                                {{ $official->name }}
                             </h5>
 
                             <span class="badge bg-primary rounded-pill px-3 py-2">
-                                {{ $official['position'] }}
+                                {{ $official->position }}
                             </span>
-
                         </div>
                     </div>
                 </div>
-            @endforeach
-
+            @empty
+                <div class="col-12 text-center text-secondary">
+                    Official profiles will appear here once they are added.
+                </div>
+            @endforelse
         </div>
     </div>
 </section>
