@@ -28,6 +28,11 @@
     </nav>
 
     <main class="container py-4">
+
+        <a href="{{ route('admin.dashboard') }}" class="btn btn-link px-0 mt-3">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
+        
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <h1 class="h3 fw-bold mb-1">Manage Officials</h1>
@@ -103,10 +108,6 @@
                 </table>
             </div>
         </div>
-
-        <a href="{{ route('admin.dashboard') }}" class="btn btn-link px-0 mt-3">
-            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
-        </a>
     </main>
 </body>
 
