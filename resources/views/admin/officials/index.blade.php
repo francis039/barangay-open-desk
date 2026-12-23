@@ -19,20 +19,14 @@
                 <i class="bi bi-buildings me-2"></i>
                 Barangay Bagacay Admin
             </a>
-
-            <form method="POST" action="{{ route('admin.logout') }}">
-                @csrf
-                <button type="submit" class="btn btn-light btn-sm">Logout</button>
-            </form>
         </div>
     </nav>
 
     <main class="container py-4">
-
         <a href="{{ route('admin.dashboard') }}" class="btn btn-link px-0 mt-3">
             <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
         </a>
-        
+
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <h1 class="h3 fw-bold mb-1">Manage Officials</h1>

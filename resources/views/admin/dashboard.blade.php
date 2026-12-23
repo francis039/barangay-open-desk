@@ -76,6 +76,13 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a href="{{ route('admin.residents.index') }}"
+                            class="nav-link text-white">
+                            <i class="bi bi-person-vcard me-2"></i>
+                            Registered Residents
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="{{ route('admin.document-requests.index') }}"
                             class="nav-link text-white">
                             <i class="bi bi-file-earmark-text me-2"></i>
@@ -161,6 +168,9 @@
                                     </div>
                                     <i class="bi bi-people fs-1 text-success"></i>
                                 </div>
+                                <a href="{{ route('admin.residents.index') }}" class="small text-decoration-none">
+                                    View resident profiles <i class="bi bi-arrow-right"></i>
+                                </a>
                                 <small class="text-muted">
                                     Approved resident accounts
                                 </small>

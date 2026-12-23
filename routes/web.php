@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminDocumentRequestController;
+use App\Http\Controllers\AdminResidentController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PublicUploadController;
@@ -64,6 +65,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/document-requests', [AdminDocumentRequestController::class, 'index'])
             ->name('document-requests.index');
+        Route::get('/residents', [AdminResidentController::class, 'index'])
+            ->name('residents.index');
         Route::patch('/document-requests/{documentRequest}/status', [AdminDocumentRequestController::class, 'updateStatus'])
             ->name('document-requests.update-status');
         Route::post('/residents/{id}/approve', [AdminController::class, 'approveResident'])
