@@ -12,7 +12,7 @@
                 </span>
 
                 <h2 class="display-5 fw-bold text-dark mt-2 mb-2">
-                    Latest <span class="text-primary">Announcements</span>
+                    Latest <span class="text-primary">Announcement</span>
                 </h2>
 
                 <p class="text-secondary lead mb-0">
