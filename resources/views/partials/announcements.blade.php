@@ -12,7 +12,7 @@
                 </span>
 
                 <h2 class="display-5 fw-bold text-dark mt-2 mb-2">
-                    Latest <span class="text-primary">Announcement</span>
+                    Latest <span class="text-primary">Announcements</span>
                 </h2>
 
                 <p class="text-secondary lead mb-0">
@@ -22,16 +22,18 @@
 
             </div>
 
-            <a href="#" class="btn btn-outline-primary rounded-pill px-4">
-                View All Announcements
-                <i class="bi bi-arrow-right ms-2"></i>
-            </a>
+            @if ($announcements->count() > 3)
+                <a href="{{ route('announcements.index') }}" class="btn btn-outline-primary rounded-pill px-4">
+                    View All Announcements
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            @endif
 
         </div>
 
         <div class="row g-4">
 
-            @forelse ($announcements as $announcement)
+            @forelse ($announcements->take(3) as $announcement)
 
                 <div class="col-12 col-md-6 col-lg-4">
 

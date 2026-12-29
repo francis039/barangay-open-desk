@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\OfficialAvailabilityStatus;
 use App\Models\Official;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,9 +15,13 @@ class OfficialController extends Controller
 {
     public function index(): View
     {
-        $officials = Official::query()->orderBy('id')->get();
+        $officials = Official::query()
+            ->with('availability')
+            ->orderBy('id')
+            ->get();
+        $availabilityStatuses = OfficialAvailabilityStatus::cases();
 
-        return view('admin.officials.index', compact('officials'));
+        return view('admin.officials.index', compact('officials', 'availabilityStatuses'));
     }
 
     public function create(): View

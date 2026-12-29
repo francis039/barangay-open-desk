@@ -48,6 +48,68 @@ class AdminResidentManagementTest extends TestCase
             ->assertRedirect(route('admin.login'));
     }
 
+    public function test_admin_can_reject_pending_registration_and_rejected_resident_cannot_login(): void
+    {
+        $admin = $this->createAdmin();
+        $resident = $this->createResident('Pending Resident', 'Pending', 10);
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee(route('admin.residents.reject', $resident))
+            ->assertSee('Reject');
+
+        $this->post(route('admin.residents.reject', $resident))
+            ->assertRedirect(route('admin.dashboard'))
+            ->assertSessionHas('success', 'Resident registration rejected successfully.');
+
+        $this->assertDatabaseHas('residents', [
+            'id' => $resident->id,
+            'status' => 'Rejected',
+        ]);
+
+        $this->from(route('resident.login'))
+            ->post(route('resident.authenticate'), [
+                'email' => $resident->email,
+                'password' => 'resident-password',
+            ])
+            ->assertRedirect(route('resident.login'))
+            ->assertSessionHasErrors([
+                'email' => 'Your registration was rejected. Please contact the barangay office for assistance.',
+            ]);
+
+        $this->get(route('resident.dashboard'))
+            ->assertRedirect(route('resident.login'));
+    }
+
+    public function test_admin_cannot_reject_a_resident_who_is_not_pending(): void
+    {
+        $admin = $this->createAdmin();
+        $resident = $this->createResident('Approved Resident', 'Approved', 10);
+
+        $this->actingAs($admin, 'admin')
+            ->post(route('admin.residents.reject', $resident))
+            ->assertNotFound();
+
+        $this->assertDatabaseHas('residents', [
+            'id' => $resident->id,
+            'status' => 'Approved',
+        ]);
+    }
+
+    public function test_guest_cannot_reject_pending_registrations(): void
+    {
+        $resident = $this->createResident('Pending Resident', 'Pending', 10);
+
+        $this->post(route('admin.residents.reject', $resident))
+            ->assertRedirect(route('admin.login'));
+
+        $this->assertDatabaseHas('residents', [
+            'id' => $resident->id,
+            'status' => 'Pending',
+        ]);
+    }
+
     private function createAdmin(): Admin
     {
         return Admin::create([

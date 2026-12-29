@@ -49,47 +49,7 @@
                 <div class="mb-4 d-lg-none">
                     <small class="text-white-50">Admin Panel</small>
                 </div>
-                <p class="text-white-50 small fw-bold text-uppercase">
-                    Main Menu
-                </p>
-
-                <ul class="nav nav-pills flex-column gap-2">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.dashboard') }}"
-                            class="nav-link text-white active">
-                            <i class="bi bi-house-door me-2"></i>
-                            Home
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.announcements.index') }}"
-                            class="nav-link text-white">
-                            <i class="bi bi-megaphone me-2"></i>
-                            Manage Announcements
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.officials.index') }}"
-                            class="nav-link text-white">
-                            <i class="bi bi-people me-2"></i>
-                            Manage Officials
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.residents.index') }}"
-                            class="nav-link text-white">
-                            <i class="bi bi-person-vcard me-2"></i>
-                            Registered Residents
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.document-requests.index') }}"
-                            class="nav-link text-white">
-                            <i class="bi bi-file-earmark-text me-2"></i>
-                            Document Requests
-                        </a>
-                    </li>
-                </ul>
+                @include('admin.partials.navigation-links')
                 <div class="mt-auto pt-4">
                     <hr class="border-light">
                     <form method="POST" action="{{ route('admin.logout') }}">
@@ -268,9 +228,9 @@
                                         </small>
                                     </div>
                                     <div class="d-flex flex-wrap align-items-center gap-2">
-                                        <span class="badge bg-warning text-dark">
+                                        <!-- <span class="badge bg-warning text-dark">
                                             Pending
-                                        </span>
+                                        </span> -->
                                         <form method="POST"
                                             action="{{ route('admin.residents.approve', $resident->id) }}"
                                             onsubmit="return confirm('Are you sure you want to approve this resident?');">
@@ -278,6 +238,15 @@
                                             <button type="submit" class="btn btn-success btn-sm">
                                                 <i class="bi bi-check-circle me-1"></i>
                                                 Approve
+                                            </button>
+                                        </form>
+                                        <form method="POST"
+                                            action="{{ route('admin.residents.reject', $resident) }}"
+                                            onsubmit="return confirm('Are you sure you want to reject this resident registration?');">
+                                            @csrf
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-x-circle me-1"></i>
+                                                Reject
                                             </button>
                                         </form>
                                     </div>

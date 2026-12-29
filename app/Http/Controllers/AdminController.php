@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Announcement;
 use App\Models\DocumentRequest;
 use App\Models\Resident;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -95,5 +96,17 @@ class AdminController extends Controller
 
         return redirect()->route('admin.dashboard')
             ->with('success', 'Resident registration approved successfully!');
+    }
+
+    public function rejectResident(Resident $resident): RedirectResponse
+    {
+        abort_unless($resident->status === 'Pending', 404);
+
+        $resident->update([
+            'status' => 'Rejected',
+        ]);
+
+        return redirect()->route('admin.dashboard')
+            ->with('success', 'Resident registration rejected successfully.');
     }
 }

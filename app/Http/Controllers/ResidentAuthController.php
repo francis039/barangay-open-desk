@@ -19,7 +19,7 @@ class ResidentAuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (!Auth::guard('resident')->attempt($credentials)) {
+        if (! Auth::guard('resident')->attempt($credentials)) {
             return back()
                 ->withErrors([
                     'email' => 'Invalid email or password.',
@@ -30,11 +30,15 @@ class ResidentAuthController extends Controller
         $resident = Auth::guard('resident')->user();
 
         if ($resident->status !== 'Approved') {
+            $message = $resident->status === 'Rejected'
+                ? 'Your registration was rejected. Please contact the barangay office for assistance.'
+                : 'Your account is still pending approval. Please wait for the barangay admin to approve your registration.';
+
             Auth::guard('resident')->logout();
 
             return back()
                 ->withErrors([
-                    'email' => 'Your account is still pending approval. Please wait for the barangay admin to approve your registration.',
+                    'email' => $message,
                 ])
                 ->onlyInput('email');
         }

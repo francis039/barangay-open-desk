@@ -43,6 +43,44 @@
                             <span class="badge bg-primary rounded-pill px-3 py-2">
                                 {{ $official->position }}
                             </span>
+
+                            @if ($official->availability?->isConfirmed())
+                                @php($availability = $official->availability)
+                                <div class="mt-3">
+                                    <span class="badge rounded-pill {{ $availability->status->badgeClass() }} px-3 py-2">
+                                        <i class="bi bi-circle-fill me-1" aria-hidden="true"></i>
+                                        {{ $availability->status->label() }}
+                                    </span>
+
+                                    @if ($availability->status !== \App\Enums\OfficialAvailabilityStatus::Available && $availability->remarks)
+                                        <p class="small text-secondary mt-2 mb-1">{{ $availability->remarks }}</p>
+                                    @endif
+
+                                    @if ($availability->status === \App\Enums\OfficialAvailabilityStatus::CurrentlyOut && $availability->expected_return)
+                                        <p class="small text-secondary mt-1 mb-0">
+                                            Expected back {{ $availability->expected_return->format('M j, Y g:i A') }}
+                                        </p>
+                                    @endif
+                                </div>
+                            @else
+                                <div class="mt-3">
+                                    <span class="badge rounded-pill text-bg-secondary px-3 py-2">
+                                        Status Unconfirmed
+                                    </span>
+                                </div>
+                            @endif
+
+                            @if ($official->availability?->updated_at)
+                                @php($availabilityUpdatedAt = $official->availability->updated_at->copy()->setTimezone('Asia/Manila'))
+                                <p class="small text-secondary mt-2 mb-0">
+                                    Last updated
+                                    <time datetime="{{ $availabilityUpdatedAt->toIso8601String() }}">
+                                        {{ $availabilityUpdatedAt->format('M j, Y g:i A') }}
+                                    </time>
+                                </p>
+                            @else
+                                <p class="small text-secondary mt-2 mb-0">No availability update yet</p>
+                            @endif
                         </div>
                     </div>
                 </div>

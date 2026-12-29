@@ -14,115 +14,129 @@
 </head>
 
 <body class="bg-light">
-    <nav class="navbar bg-white shadow-sm">
-        <div class="container">
-            <a href="{{ route('admin.dashboard') }}" class="navbar-brand fw-bold text-primary">
-                <i class="bi bi-buildings-fill me-2"></i>Barangay Admin
-            </a>
-            <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-arrow-left me-1"></i>Dashboard
-            </a>
-        </div>
-    </nav>
+    <div class="d-flex min-vh-100">
+        @include('admin.partials.desktop-sidebar')
 
-    <main class="container py-5">
-        <div class="mb-4">
-            <p class="text-primary fw-semibold text-uppercase small mb-2">Staff Review</p>
-            <h1 class="h2 fw-bold mb-1">Resident Document Requests</h1>
-            <p class="text-secondary mb-0">Review each request and update its status for the resident.</p>
-        </div>
+        <div class="flex-grow-1 min-vw-0">
+            <nav class="navbar bg-white shadow-sm">
+                <div class="container">
+                    <button class="btn btn-outline-primary d-lg-none me-2"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#adminMobileNavigation"
+                        aria-controls="adminMobileNavigation"
+                        aria-label="Open admin menu">
+                        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+                    </button>
 
-        @if (session('success'))
-            <div class="alert alert-success" role="status">{{ session('success') }}</div>
-        @endif
+                    <a href="{{ route('admin.dashboard') }}" class="navbar-brand fw-bold text-primary">
+                        <i class="bi bi-buildings-fill me-2"></i>Barangay Admin
+                    </a>
+                </div>
+            </nav>
 
-        @if ($errors->any())
-            <div class="alert alert-danger" role="alert">
-                Please check the status and any required office note below.
-            </div>
-        @endif
+            <main class="container py-5">
+                <div class="mb-4">
+                    <p class="text-primary fw-semibold text-uppercase small mb-2">Staff Review</p>
+                    <h1 class="h2 fw-bold mb-1">Resident Document Requests</h1>
+                    <p class="text-secondary mb-0">Review each request and update its status for the resident.</p>
+                </div>
 
-        @forelse ($documentRequests as $documentRequest)
-            @php($fieldPrefix = 'document_requests.'.$documentRequest->getKey())
-            <article class="card border-0 shadow-sm mb-3">
-                <div class="card-body p-4">
-                    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
-                        <div>
-                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                <h2 class="h5 fw-bold mb-0">{{ $documentRequest->document_type ?: 'Document request' }}</h2>
-                                <x-document-request-status :status="$documentRequest->status" />
+                @if (session('success'))
+                    <div class="alert alert-success" role="status">{{ session('success') }}</div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="alert alert-danger" role="alert">
+                        Please check the status and any required office note below.
+                    </div>
+                @endif
+
+                @forelse ($documentRequests as $documentRequest)
+                    @php($fieldPrefix = 'document_requests.'.$documentRequest->getKey())
+                    <article class="card border-0 shadow-sm mb-3">
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
+                                <div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                        <h2 class="h5 fw-bold mb-0">{{ $documentRequest->document_type ?: 'Document request' }}</h2>
+                                        <x-document-request-status :status="$documentRequest->status" />
+                                    </div>
+                                    <p class="mb-1">
+                                        <span class="fw-semibold">{{ $documentRequest->resident?->full_name ?? 'Former resident' }}</span>
+                                        @if ($documentRequest->resident?->email)
+                                            <span class="text-secondary"> · {{ $documentRequest->resident->email }}</span>
+                                        @endif
+                                    </p>
+                                    <p class="text-secondary mb-1">{{ $documentRequest->purpose ?: 'No purpose provided.' }}</p>
+                                    <small class="text-muted">Submitted {{ $documentRequest->created_at->format('M d, Y g:i A') }}</small>
+                                </div>
                             </div>
-                            <p class="mb-1">
-                                <span class="fw-semibold">{{ $documentRequest->resident?->full_name ?? 'Former resident' }}</span>
-                                @if ($documentRequest->resident?->email)
-                                    <span class="text-secondary"> · {{ $documentRequest->resident->email }}</span>
-                                @endif
-                            </p>
-                            <p class="text-secondary mb-1">{{ $documentRequest->purpose ?: 'No purpose provided.' }}</p>
-                            <small class="text-muted">Submitted {{ $documentRequest->created_at->format('M d, Y g:i A') }}</small>
+
+                            <form method="POST" action="{{ route('admin.document-requests.update-status', $documentRequest) }}">
+                                @csrf
+                                @method('PATCH')
+                                <div class="row g-3 align-items-end">
+                                    <div class="col-12 col-md-4">
+                                        <label for="status-{{ $documentRequest->id }}" class="form-label small fw-semibold">Update status</label>
+                                        <select
+                                            id="status-{{ $documentRequest->id }}"
+                                            name="document_requests[{{ $documentRequest->id }}][status]"
+                                            class="form-select @error($fieldPrefix.'.status') is-invalid @enderror"
+                                            required
+                                        >
+                                            @foreach ($statuses as $status)
+                                                <option value="{{ $status }}" @selected(old($fieldPrefix.'.status', $documentRequest->status) === $status)>
+                                                    {{ $status }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error($fieldPrefix.'.status')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="remarks-{{ $documentRequest->id }}" class="form-label small fw-semibold">Office note <span class="text-muted fw-normal">(required if rejected)</span></label>
+                                        <input
+                                            id="remarks-{{ $documentRequest->id }}"
+                                            type="text"
+                                            name="document_requests[{{ $documentRequest->id }}][admin_remarks]"
+                                            value="{{ old($fieldPrefix.'.admin_remarks', $documentRequest->admin_remarks) }}"
+                                            maxlength="1000"
+                                            class="form-control @error($fieldPrefix.'.admin_remarks') is-invalid @enderror"
+                                            placeholder="Optional update for the resident"
+                                        >
+                                        @error($fieldPrefix.'.admin_remarks')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="col-12 col-md-2 d-grid">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-save me-1"></i>Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </article>
+                @empty
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center py-5">
+                            <i class="bi bi-inbox display-4 text-secondary"></i>
+                            <h2 class="h5 fw-bold mt-3">No document requests</h2>
+                            <p class="text-secondary mb-0">Resident submissions will appear here for staff review.</p>
                         </div>
                     </div>
+                @endforelse
 
-                    <form method="POST" action="{{ route('admin.document-requests.update-status', $documentRequest) }}">
-                        @csrf
-                        @method('PATCH')
-                        <div class="row g-3 align-items-end">
-                            <div class="col-12 col-md-4">
-                                <label for="status-{{ $documentRequest->id }}" class="form-label small fw-semibold">Update status</label>
-                                <select
-                                    id="status-{{ $documentRequest->id }}"
-                                    name="document_requests[{{ $documentRequest->id }}][status]"
-                                    class="form-select @error($fieldPrefix.'.status') is-invalid @enderror"
-                                    required
-                                >
-                                    @foreach ($statuses as $status)
-                                        <option value="{{ $status }}" @selected(old($fieldPrefix.'.status', $documentRequest->status) === $status)>
-                                            {{ $status }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error($fieldPrefix.'.status')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <label for="remarks-{{ $documentRequest->id }}" class="form-label small fw-semibold">Office note <span class="text-muted fw-normal">(required if rejected)</span></label>
-                                <input
-                                    id="remarks-{{ $documentRequest->id }}"
-                                    type="text"
-                                    name="document_requests[{{ $documentRequest->id }}][admin_remarks]"
-                                    value="{{ old($fieldPrefix.'.admin_remarks', $documentRequest->admin_remarks) }}"
-                                    maxlength="1000"
-                                    class="form-control @error($fieldPrefix.'.admin_remarks') is-invalid @enderror"
-                                    placeholder="Optional update for the resident"
-                                >
-                                @error($fieldPrefix.'.admin_remarks')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-12 col-md-2 d-grid">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="bi bi-save me-1"></i>Save
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+                <div class="mt-4">
+                    {{ $documentRequests->links('pagination::bootstrap-5') }}
                 </div>
-            </article>
-        @empty
-            <div class="card border-0 shadow-sm">
-                <div class="card-body text-center py-5">
-                    <i class="bi bi-inbox display-4 text-secondary"></i>
-                    <h2 class="h5 fw-bold mt-3">No document requests</h2>
-                    <p class="text-secondary mb-0">Resident submissions will appear here for staff review.</p>
-                </div>
-            </div>
-        @endforelse
-
-        <div class="mt-4">
-            {{ $documentRequests->links('pagination::bootstrap-5') }}
+            </main>
         </div>
-    </main>
+    </div>
+
+    @include('admin.partials.mobile-navigation')
 </body>
 
 </html>

@@ -5,6 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#123a66">
+    <meta property="og:title" content="Barangay Bagacay | Community Open Desk">
+    <meta property="og:description" content="Find local updates, meet your barangay officials, and access your resident portal in one place.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ route('home') }}">
+    <meta property="og:image" content="{{ asset('images/officials/pro1.jpg') }}">
+    <meta property="og:image:alt" content="Barangay Bagacay official">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Barangay Bagacay | Community Open Desk">
+    <meta name="twitter:description" content="Find local updates, meet your barangay officials, and access your resident portal in one place.">
+    <meta name="twitter:image" content="{{ asset('images/officials/pro1.jpg') }}">
     <title>Barangay Bagacay | Community Open Desk</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('images/brgy_logo/Bagacay%20logo.jpg') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -182,6 +192,11 @@
 
         .section-intro {
             color: var(--barangay-muted);
+        }
+
+        .availability-badge-out {
+            color: #212529;
+            background-color: #fd7e14;
         }
 
         .quick-links {

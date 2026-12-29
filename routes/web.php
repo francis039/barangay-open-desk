@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminDocumentRequestController;
+use App\Http\Controllers\AdminOfficialAvailabilityController;
 use App\Http\Controllers\AdminResidentController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\OfficialController;
@@ -20,12 +21,23 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     $announcements = Announcement::where('is_published', true)
         ->latest()
-        ->take(3)
+        ->take(4)
         ->get();
-    $officials = Official::query()->orderBy('id')->get();
+    $officials = Official::query()
+        ->with('availability')
+        ->orderBy('id')
+        ->get();
 
     return view('home', compact('announcements', 'officials'));
 })->name('home');
+
+Route::get('/announcements', function () {
+    $announcements = Announcement::where('is_published', true)
+        ->latest()
+        ->get();
+
+    return view('announcements.index', compact('announcements'));
+})->name('announcements.index');
 
 Route::get('/uploads/{collection}/{filename}', [PublicUploadController::class, 'show'])
     ->where('filename', '[A-Za-z0-9][A-Za-z0-9._-]*')
@@ -60,6 +72,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/announcements', [AnnouncementController::class, 'store'])
             ->name('announcements.store');
 
+        Route::get('/announcements/{announcement}/edit', [AnnouncementController::class, 'edit'])
+            ->name('announcements.edit');
+
+        Route::put('/announcements/{announcement}', [AnnouncementController::class, 'update'])
+            ->name('announcements.update');
+
+        Route::put('/officials/{official}/availability', [AdminOfficialAvailabilityController::class, 'update'])
+            ->name('officials.availability.update');
+
         Route::resource('officials', OfficialController::class)
             ->except(['show']);
 
@@ -71,6 +92,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('document-requests.update-status');
         Route::post('/residents/{id}/approve', [AdminController::class, 'approveResident'])
             ->name('residents.approve');
+
+        Route::post('/residents/{resident}/reject', [AdminController::class, 'rejectResident'])
+            ->name('residents.reject');
 
     });
 

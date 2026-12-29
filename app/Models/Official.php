@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\OfficialFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Official extends Model
 {
@@ -16,6 +17,11 @@ class Official extends Model
         'position',
         'image',
     ];
+
+    public function availability(): HasOne
+    {
+        return $this->hasOne(OfficialAvailability::class);
+    }
 
     public function imageUrl(): ?string
     {
