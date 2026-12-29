@@ -4,16 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Manage Officials | Barangay Bagacay</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('images/brgy_logo/Bagacay%20logo.jpg') }}">
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body class="bg-light">
     <div class="d-flex min-vh-100">
+
         @include('admin.partials.desktop-sidebar')
 
         <div class="flex-grow-1 min-vw-0">
@@ -27,31 +26,26 @@
                         aria-label="Open admin menu">
                         <i class="bi bi-list fs-5" aria-hidden="true"></i>
                     </button>
-
                     <a href="{{ route('admin.dashboard') }}" class="navbar-brand fw-bold">
                         <i class="bi bi-buildings me-2"></i>
                         Barangay Bagacay Admin
                     </a>
                 </div>
             </nav>
-
             <main class="container py-4">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                     <div>
                         <h1 class="h3 fw-bold mb-1">Manage Officials</h1>
                         <p class="text-muted mb-0">Profiles here are shown in the public Officials section.</p>
                     </div>
-
                     <a href="{{ route('admin.officials.create') }}" class="btn btn-primary">
                         <i class="bi bi-plus-lg me-1"></i>
                         Add Official
                     </a>
                 </div>
-
                 @if (session('success'))
                     <div class="alert alert-success" role="alert">{{ session('success') }}</div>
                 @endif
-
                 @if ($errors->any())
                     <div class="alert alert-danger" role="alert">
                         <p class="mb-1">The availability update could not be saved. Review the highlighted fields.</p>
@@ -62,7 +56,6 @@
                         </ul>
                     </div>
                 @endif
-
                 <div class="card border-0 shadow-sm rounded-4">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
@@ -124,7 +117,6 @@
                                                     data-availability-form>
                                                     @csrf
                                                     @method('PUT')
-
                                                     <p class="small text-secondary mb-3">
                                                         Current status:
                                                         @if ($official->availability?->isConfirmed())
@@ -133,7 +125,6 @@
                                                             <span class="fw-semibold">Status Unconfirmed</span>
                                                         @endif
                                                     </p>
-
                                                     <div class="mb-3">
                                                         <label for="availability-status-{{ $official->id }}" class="form-label small fw-semibold">
                                                             Availability status
@@ -218,7 +209,6 @@
         document.querySelectorAll('[data-availability-form]').forEach((form) => {
             const statusSelect = form.querySelector('[data-availability-status]');
             const expectedReturn = form.querySelector('[data-expected-return]');
-
             if (statusSelect && expectedReturn) {
                 const updateExpectedReturnRequirement = () => {
                     expectedReturn.required = statusSelect.value === 'currently_out';
@@ -227,7 +217,6 @@
                 statusSelect.addEventListener('change', updateExpectedReturnRequirement);
                 updateExpectedReturnRequirement();
             }
-
             form.addEventListener('submit', () => {
                 const button = form.querySelector('[data-submit-button]');
                 const spinner = button?.querySelector('[data-submit-spinner]');
@@ -242,5 +231,4 @@
         });
     </script>
 </body>
-
 </html>

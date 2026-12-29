@@ -15,6 +15,7 @@
 
 <body class="bg-light">
     <div class="d-flex min-vh-100">
+
         @include('admin.partials.desktop-sidebar')
 
         <div class="flex-grow-1 min-vw-0">
@@ -28,30 +29,25 @@
                         aria-label="Open admin menu">
                         <i class="bi bi-list fs-5" aria-hidden="true"></i>
                     </button>
-
                     <a href="{{ route('admin.dashboard') }}" class="navbar-brand fw-bold text-primary">
                         <i class="bi bi-buildings-fill me-2"></i>Barangay Admin
                     </a>
                 </div>
             </nav>
-
             <main class="container py-5">
                 <div class="mb-4">
                     <p class="text-primary fw-semibold text-uppercase small mb-2">Staff Review</p>
                     <h1 class="h2 fw-bold mb-1">Resident Document Requests</h1>
                     <p class="text-secondary mb-0">Review each request and update its status for the resident.</p>
                 </div>
-
                 @if (session('success'))
                     <div class="alert alert-success" role="status">{{ session('success') }}</div>
                 @endif
-
                 @if ($errors->any())
                     <div class="alert alert-danger" role="alert">
                         Please check the status and any required office note below.
                     </div>
                 @endif
-
                 @forelse ($documentRequests as $documentRequest)
                     @php($fieldPrefix = 'document_requests.'.$documentRequest->getKey())
                     <article class="card border-0 shadow-sm mb-3">
@@ -72,7 +68,6 @@
                                     <small class="text-muted">Submitted {{ $documentRequest->created_at->format('M d, Y g:i A') }}</small>
                                 </div>
                             </div>
-
                             <form method="POST" action="{{ route('admin.document-requests.update-status', $documentRequest) }}">
                                 @csrf
                                 @method('PATCH')
@@ -128,15 +123,12 @@
                         </div>
                     </div>
                 @endforelse
-
                 <div class="mt-4">
                     {{ $documentRequests->links('pagination::bootstrap-5') }}
                 </div>
             </main>
         </div>
     </div>
-
     @include('admin.partials.mobile-navigation')
 </body>
-
 </html>

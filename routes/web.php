@@ -52,38 +52,27 @@ Route::post('/resident/register', [ResidentController::class, 'store'])
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminController::class, 'login'])
         ->name('login');
-
     Route::post('/login', [AdminController::class, 'authenticate'])
         ->name('authenticate');
     Route::middleware('auth:admin')->group(function () {
-
         Route::get('/dashboard', [AdminController::class, 'dashboard'])
             ->name('dashboard');
-
         Route::post('/logout', [AdminController::class, 'logout'])
             ->name('logout');
-
         Route::get('/announcements', [AnnouncementController::class, 'index'])
             ->name('announcements.index');
-
         Route::get('/announcements/create', [AnnouncementController::class, 'create'])
             ->name('announcements.create');
-
         Route::post('/announcements', [AnnouncementController::class, 'store'])
             ->name('announcements.store');
-
         Route::get('/announcements/{announcement}/edit', [AnnouncementController::class, 'edit'])
             ->name('announcements.edit');
-
         Route::put('/announcements/{announcement}', [AnnouncementController::class, 'update'])
             ->name('announcements.update');
-
         Route::put('/officials/{official}/availability', [AdminOfficialAvailabilityController::class, 'update'])
             ->name('officials.availability.update');
-
         Route::resource('officials', OfficialController::class)
             ->except(['show']);
-
         Route::get('/document-requests', [AdminDocumentRequestController::class, 'index'])
             ->name('document-requests.index');
         Route::get('/residents', [AdminResidentController::class, 'index'])
@@ -92,16 +81,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('document-requests.update-status');
         Route::post('/residents/{id}/approve', [AdminController::class, 'approveResident'])
             ->name('residents.approve');
-
         Route::post('/residents/{resident}/reject', [AdminController::class, 'rejectResident'])
             ->name('residents.reject');
 
     });
-
 });
-// Resident Authentication
-Route::prefix('resident')->name('resident.')->group(function () {
 
+Route::prefix('resident')->name('resident.')->group(function () {
     Route::middleware('guest:resident')->group(function () {
         Route::get('/login', [ResidentAuthController::class, 'login'])
             ->name('login');
@@ -109,7 +95,6 @@ Route::prefix('resident')->name('resident.')->group(function () {
         Route::post('/login', [ResidentAuthController::class, 'authenticate'])
             ->name('authenticate');
     });
-
     Route::middleware('auth:resident')->group(function () {
         Route::get('/dashboard', [ResidentDashboardController::class, 'index'])
             ->name('dashboard');
@@ -122,5 +107,4 @@ Route::prefix('resident')->name('resident.')->group(function () {
         Route::post('/logout', [ResidentAuthController::class, 'logout'])
             ->name('logout');
     });
-
 });

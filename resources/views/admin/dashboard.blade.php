@@ -228,9 +228,6 @@
                                         </small>
                                     </div>
                                     <div class="d-flex flex-wrap align-items-center gap-2">
-                                        <!-- <span class="badge bg-warning text-dark">
-                                            Pending
-                                        </span> -->
                                         <form method="POST"
                                             action="{{ route('admin.residents.approve', $resident->id) }}"
                                             onsubmit="return confirm('Are you sure you want to approve this resident?');">
